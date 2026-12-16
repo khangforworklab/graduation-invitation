@@ -8,6 +8,7 @@
 <meta property="og:title" content="Grad Ceremony · Trần Lê Nguyên Khang">
 <meta property="og:description" content="Graduation Invitation · Class of 2027 · Trường Đại học Giao thông vận tải TP.HCM">
 <meta property="og:image" content="https://khangforworklab.github.io/graduation-invitation/thumbnail-scrap.jpg">
+<link rel="artifact-thumbnail" href="thumbnail.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&family=Dancing+Script:wght@600;700&family=Patrick+Hand&family=UnifrakturMaguntia&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
@@ -177,29 +178,21 @@ body:not(.ready) .hero .me{transform:translateY(40px);opacity:0}
     const dsize = () => {
       const d = Math.min(devicePixelRatio || 1, 2); DW = innerWidth; DH = innerHeight;
       dc.width = DW * d; dc.height = DH * d; dx.setTransform(d, 0, 0, d, 0, 0);
-      const n = Math.round(Math.min(95, DW * DH / 14000));
-      motes = Array.from({ length: n }, () => ({ x: Math.random() * DW, y: Math.random() * DH, r: 1 + Math.random() * 2.2,
-        vx: (Math.random() - .5) * .15, vy: -(.12 + Math.random() * .35), p: Math.random() * 6.28, star: Math.random() < .32 }));
+      const n = Math.round(Math.min(70, DW * DH / 22000));
+      motes = Array.from({ length: n }, () => ({ x: Math.random() * DW, y: Math.random() * DH, r: .6 + Math.random() * 1.8,
+        vy: -(.12 + Math.random() * .35), vx: (Math.random() - .5) * .15, p: Math.random() * 6.28 }));
     };
     dsize(); addEventListener('resize', dsize);
-    const star = (x, y, s) => {
-      dx.beginPath();
-      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, r = i % 2 ? s * .28 : s; dx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); }
-      dx.closePath(); dx.fill();
-    };
     const dloop = () => {
       tk++; dx.clearRect(0, 0, DW, DH);
       for (const m of motes) {
         m.y += m.vy; m.x += m.vx + Math.sin((tk + m.p * 50) / 90) * .12;
-        if (m.y < -6) { m.y = DH + 6; m.x = Math.random() * DW; }
-        const tw = .5 + .5 * Math.sin(tk / 35 + m.p);           // nhấp nháy
-        dx.globalAlpha = .4 + .55 * tw;
-        dx.shadowColor = 'rgba(226,184,90,.9)'; dx.shadowBlur = 8 * tw;
-        dx.fillStyle = tw > .85 ? '#e9c27a' : '#b8862f';
-        if (m.star) star(m.x, m.y, m.r * 3 * (.6 + .7 * tw));
-        else { dx.beginPath(); dx.arc(m.x, m.y, m.r, 0, 6.283); dx.fill(); }
+        if (m.y < -5) { m.y = DH + 5; m.x = Math.random() * DW; }
+        const a = .25 + .35 * Math.sin(tk / 40 + m.p);
+        dx.globalAlpha = Math.max(0, a); dx.fillStyle = '#d6a64a';
+        dx.beginPath(); dx.arc(m.x, m.y, m.r, 0, 6.283); dx.fill();
       }
-      dx.globalAlpha = 1; dx.shadowBlur = 0;
+      dx.globalAlpha = 1;
       requestAnimationFrame(dloop);
     };
     requestAnimationFrame(dloop);
