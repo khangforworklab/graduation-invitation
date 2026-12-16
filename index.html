@@ -255,6 +255,15 @@ body:not(.ready) .hero .me{transform:translateY(40px);opacity:0}
 .shot img,.shot svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shot figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-family:var(--hand);font-size:19px;color:var(--ink2)}
 .shot .tape{width:84px;height:24px;left:50%;top:-12px;transform:translateX(-50%) rotate(3deg)}
+/* phóng to ảnh khi di chuột (máy tính) hoặc chạm (điện thoại) */
+.shot{cursor:zoom-in;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),box-shadow .45s ease,opacity 1s var(--e) var(--d,0s),translate 1.25s var(--e) var(--d,0s),scale 1.25s var(--e) var(--d,0s),rotate 1.25s var(--e) var(--d,0s)}
+.shot figcaption{transition:font-size .35s ease,letter-spacing .35s ease,color .35s ease}
+.shot .im img{transition:transform .6s ease}
+.shot.zoomed{z-index:20;transform:rotate(0deg) scale(1.22);box-shadow:0 30px 60px rgba(20,37,74,.32)}
+.shot.zoomed figcaption{font-size:25px;letter-spacing:.02em;color:var(--ink)}
+.shot.zoomed .im img{transform:scale(1.04)}
+@media (hover:hover){.shot:hover{z-index:20;transform:rotate(0deg) scale(1.22);box-shadow:0 30px 60px rgba(20,37,74,.32)}.shot:hover figcaption{font-size:25px;letter-spacing:.02em;color:var(--ink)}.shot:hover .im img{transform:scale(1.04)}}
+@media (max-width:640px){.shot.zoomed{transform:rotate(0deg) scale(1.12)}.shot.zoomed figcaption{font-size:21px}}
 .board .s1{left:-22px;top:-30px;font-size:34px}.board .s2{right:-24px;top:-36px;font-size:44px}
 .wait{text-align:center;font-family:var(--hand);font-size:20px;color:var(--soft);margin-top:44px}
 @media(max-width:720px){.board{grid-template-columns:repeat(2,1fr)}}
@@ -515,6 +524,15 @@ footer a.back{display:inline-block;margin-top:14px;font:600 13px Oswald;letter-s
   board.insertAdjacentHTML('beforeend', TINTS.map((t, i) =>
     '<figure class="shot' + (WIDE.includes(i) ? ' wide' : '') + '" style="--r:' + ROT[i] + 'deg"><span class="tape"></span><div class="im"><img data-photo="anh' + (i + 1) + '.jpg" alt="Ảnh ' + (i + 1) + '" hidden>' +
     '<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="500" fill="' + t[0] + '"/><circle cx="300" cy="120" r="46" fill="#fff" opacity=".7"/><path d="M0 380 Q120 300 220 360 T400 330 V500 H0Z" fill="' + t[1] + '"/><g fill="' + t[2] + '"><circle cx="200" cy="250" r="34"/><path d="M140 420 Q200 290 260 420Z"/><path d="M150 214 L200 194 L250 214 L200 232Z"/><rect x="198" y="212" width="4" height="30"/></g></svg></div><figcaption>' + CAPS[i] + '</figcaption></figure>').join('') + '<div class="memo2"><div>To be continued…<small>những chương tiếp theo ✿</small></div><span class="tape" style="width:70px;height:22px;left:50%;top:-11px;transform:translateX(-50%) rotate(-3deg)"></span></div>');
+  // chạm vào ảnh trên điện thoại để phóng to, chạm lần nữa / chỗ khác để thu lại
+  board.addEventListener('click', e => {
+    const s = e.target.closest('.shot'); if (!s || matchMedia('(hover:hover)').matches) return;
+    const on = !s.classList.contains('zoomed');
+    board.querySelectorAll('.shot.zoomed').forEach(x => x.classList.remove('zoomed'));
+    if (on) s.classList.add('zoomed');
+    e.stopPropagation();
+  });
+  document.addEventListener('click', () => board.querySelectorAll('.shot.zoomed').forEach(x => x.classList.remove('zoomed')));
   for (const el of document.querySelectorAll('[data-photo]')) {
     const f = el.dataset.photo;
     fetch(f, { method: 'HEAD' }).then(r => {
