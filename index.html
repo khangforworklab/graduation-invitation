@@ -472,7 +472,7 @@ footer a.back{display:inline-block;margin-top:14px;font:600 13px Oswald;letter-s
   const setGuest = () => {
     const k = decodeURIComponent(location.hash.slice(1)).toLowerCase();
     if (!k || SECTIONS.includes(k)) return;
-    const n = GUESTS[k] || k.split('-').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(' ');
+    const n = GUESTS[k] || k.split(/[-_+\s]+/).filter(Boolean).map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(' ');
     g.textContent = n; g2.textContent = n;
   };
   const syncName = () => {
